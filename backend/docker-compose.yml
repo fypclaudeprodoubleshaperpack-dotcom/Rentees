@@ -1,0 +1,31 @@
+# Optional: run PostgreSQL (and the API) with Docker.
+#   docker compose up -d db        -> only PostgreSQL on localhost:5432
+#   docker compose up -d --build   -> PostgreSQL + API on localhost:8000
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rental_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      USE_SQLITE: "0"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./media:/app/media
+      - ./private_media:/app/private_media
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
