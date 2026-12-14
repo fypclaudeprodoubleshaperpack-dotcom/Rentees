@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.pyc
+db.sqlite3
+media
+staticfiles
+.env
+private_media
+rentease.sqlite3
+*-service-account*.json
+firebase-credentials*.json
+.pytest_cache
+tests

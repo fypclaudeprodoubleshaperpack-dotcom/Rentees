@@ -1,0 +1,16 @@
+logs/
+.idea/
+*.log
+.env
+
+# built app files (share the APK as a GitHub release instead)
+*.apk
+*.zip
+
+# a copy of the Flutter SDK, not part of the project (3 GB)
+rental_app/android/app/src/flutter/
+
+# Android build caches
+rental_app/android/.gradle/
+rental_app/android/.kotlin/
+rental_app/android/local.properties
