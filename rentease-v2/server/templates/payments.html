@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Payment records (sandbox)</h1>
+<table>
+  <tr><th>Date</th><th>Item</th><th>Kind</th><th>Amount</th><th>Status</th><th>Receipt</th></tr>
+  {% for p in payments %}
+  <tr>
+    <td>{{ p.created_at.strftime("%d %b %Y %H:%M") }}</td>
+    <td>{{ titles[p.booking_id] }}</td>
+    <td>{{ p.kind.replace('_', ' ') }}</td>
+    <td>PKR {{ p.amount }}</td>
+    <td>{{ p.status }}</td>
+    <td>{{ p.receipt_no or "" }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No payments yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

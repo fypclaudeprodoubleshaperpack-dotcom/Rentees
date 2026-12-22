@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentEase Admin</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <nav>
+    <b>RentEase Admin</b>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/listings">Listings</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/bookings">Bookings</a>
+    <a href="/admin/payments">Payments</a>
+    <a href="/admin/reports">Reports</a>
+    <a href="/admin/disputes">Disputes</a>
+    <a href="/admin/categories">Categories</a>
+    <a href="/admin/settings">Settings</a>
+    <span class="right">{{ admin.full_name }} · <a href="/admin/logout">Log out</a></span>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

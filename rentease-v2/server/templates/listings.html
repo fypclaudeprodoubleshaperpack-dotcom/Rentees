@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Listings</h1>
+<p class="tabs">
+  {% for s in ["pending_review", "active", "paused", "rejected", "deleted"] %}
+  <a href="/admin/listings?status={{ s }}" class="{{ 'on' if s == status }}">{{ s.replace('_', ' ') }}</a>
+  {% endfor %}
+</p>
+<table>
+  <tr><th>Photo</th><th>Item</th><th>Owner</th><th>Price</th><th>Actions</th></tr>
+  {% for l in listings %}
+  <tr>
+    <td>{% if l.images %}<img class="thumb" src="{{ l.images[0].url }}">{% endif %}</td>
+    <td><b>{{ l.title }}</b><br>{{ l.category.name }} · {{ l.condition }} · {{ l.area_text }}<br>
+        <small>{{ l.description[:200] }}</small>
+        {% if l.reject_reason %}<br><span class="error">Rejected: {{ l.reject_reason }}</span>{% endif %}</td>
+    <td>{{ l.owner.full_name }}<br><small>{{ l.owner.email }}</small></td>
+    <td>PKR {{ l.daily_rate }}/day<br>Deposit {{ l.deposit }}</td>
+    <td>
+      {% if l.status == "pending_review" %}
+      <form class="inline" method="post" action="/admin/listings/{{ l.listing_id }}/approve"><button>Approve</button></form>
+      <form method="post" action="/admin/listings/{{ l.listing_id }}/reject">
+        <input name="reason" placeholder="Reason" required> <button class="red">Reject</button>
+      </form>
+      {% elif l.status in ["active", "paused"] %}
+      <form class="inline" method="post" action="/admin/listings/{{ l.listing_id }}/remove"
+            onsubmit="return confirm('Remove this listing?')"><button class="red">Remove</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Nothing here.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.users }}</div>Users</div>
+  <div class="card"><div class="num">{{ stats.active_listings }}</div>Active listings</div>
+  <div class="card"><a href="/admin/listings"><div class="num">{{ stats.pending_listings }}</div>Waiting for review</a></div>
+  <div class="card"><a href="/admin/disputes"><div class="num">{{ stats.open_disputes }}</div>Open disputes</a></div>
+  <div class="card"><a href="/admin/reports"><div class="num">{{ stats.open_reports }}</div>Open reports</a></div>
+</div>
+
+<h2>Bookings by status</h2>
+<table>
+  <tr><th>Status</th><th>Count</th></tr>
+  {% for status, count in by_status.items() %}
+  <tr><td>{{ status }}</td><td>{{ count }}</td></tr>
+  {% else %}
+  <tr><td colspan="2">No bookings yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

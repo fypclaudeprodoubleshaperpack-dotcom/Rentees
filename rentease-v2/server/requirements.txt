@@ -1,0 +1,15 @@
+# RentEase server (Python 3.11 or newer)
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]        # PostgreSQL driver
+pydantic
+python-multipart       # for photo uploads and forms
+pyjwt                  # login tokens
+jinja2                 # admin web pages
+pillow                 # resize photos
+python-dotenv          # reads the .env file
+
+# tests
+pytest
+httpx

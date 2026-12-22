@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "RentEase (Chrome)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/app",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--web-port=5200", "--no-web-resources-cdn", "--dart-define=SERVER=http://127.0.0.1:8000"]
+    },
+    {
+      "name": "RentEase (Opera or any browser: open localhost:5200)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/app",
+      "program": "lib/main.dart",
+      "deviceId": "web-server",
+      "flutterMode": "release",
+      "args": ["--web-hostname=127.0.0.1", "--web-port=5200", "--no-web-resources-cdn", "--dart-define=SERVER=http://127.0.0.1:8000"]
+    },
+    {
+      "name": "RentEase (emulator or phone)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/app",
+      "program": "lib/main.dart"
+    }
+  ]
+}

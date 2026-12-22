@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Settings</h1>
+<form class="box" method="post" action="/admin/settings">
+  <table>
+    <tr><td>Service fee rate (0.10 = 10%)</td><td><input name="service_fee_rate" value="{{ values.service_fee_rate }}"></td></tr>
+    <tr><td>Owner must answer a request within (hours)</td><td><input name="request_expiry_hours" value="{{ values.request_expiry_hours }}"></td></tr>
+    <tr><td>Renter must pay within (hours)</td><td><input name="payment_expiry_hours" value="{{ values.payment_expiry_hours }}"></td></tr>
+    <tr><td>Dispute window after return (hours)</td><td><input name="dispute_window_hours" value="{{ values.dispute_window_hours }}"></td></tr>
+  </table>
+  <button>Save settings</button>
+</form>
+
+<h1>Audit log</h1>
+<table>
+  <tr><th>Time</th><th>Admin</th><th>Action</th><th>Target</th><th>Details</th></tr>
+  {% for log in logs %}
+  <tr>
+    <td>{{ log.created_at.strftime("%d %b %Y %H:%M") }}</td>
+    <td>{{ names.get(log.admin_id, "?") }}</td>
+    <td>{{ log.action.replace('_', ' ') }}</td>
+    <td>{{ log.target_type }} {{ log.target_id[:8] }}</td>
+    <td><small>{{ log.details or "" }}</small></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No actions yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

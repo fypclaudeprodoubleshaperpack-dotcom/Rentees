@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Users</h1>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Rating</th><th>Status</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.full_name }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.phone }}</td>
+    <td>{{ u.role }}</td>
+    <td>{{ u.avg_rating or "-" }}</td>
+    <td>{{ u.status }}</td>
+    <td>
+      {% if u.role != "admin" %}
+        {% if u.status == "active" %}
+        <form class="inline" method="post" action="/admin/users/{{ u.user_id }}/suspend"><button class="red">Suspend</button></form>
+        {% else %}
+        <form class="inline" method="post" action="/admin/users/{{ u.user_id }}/reactivate"><button>Reactivate</button></form>
+        {% endif %}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

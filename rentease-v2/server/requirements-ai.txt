@@ -1,0 +1,4 @@
+# Optional: the AI model for semantic search (about 1 GB download with PyTorch).
+# Without it the app still works and uses keyword search.
+sentence-transformers
+

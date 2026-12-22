@@ -1,0 +1,26 @@
+/* Simple style for the admin pages. Change the colours here. */
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f5; color: #222; }
+nav { background: #176b52; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+nav b, nav a, nav span { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .right { margin-left: auto; }
+main { padding: 20px; max-width: 1200px; margin: auto; }
+h1 { font-size: 24px; }
+table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 24px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e3e3e3; text-align: left; vertical-align: top; font-size: 14px; }
+th { background: #e9f2ee; }
+button, input[type=submit] { background: #176b52; color: white; border: 0; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+button.red { background: #b3261e; }
+button.grey { background: #777; }
+input, select { padding: 6px; border: 1px solid #bbb; border-radius: 4px; }
+form.inline { display: inline; }
+.cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.card { background: white; padding: 16px 20px; border-radius: 8px; min-width: 160px; }
+.card .num { font-size: 30px; font-weight: bold; color: #176b52; }
+.tabs a { margin-right: 12px; }
+.tabs a.on { font-weight: bold; }
+.box { background: white; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+.error { color: #b3261e; }
+img.thumb { width: 70px; height: 70px; object-fit: cover; border-radius: 4px; }
+.login { max-width: 340px; margin: 80px auto; background: white; padding: 30px; border-radius: 8px; }
+.login input { width: 100%; box-sizing: border-box; margin-bottom: 12px; }

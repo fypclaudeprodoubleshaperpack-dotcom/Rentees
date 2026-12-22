@@ -1,0 +1,22 @@
+{
+  // Hides files we never edit. They are still there and the app needs them.
+  // To see one of them again, delete its line.
+  "files.exclude": {
+    "**/.dart_tool": true,
+    "**/.idea": true,
+    "**/*.iml": true,
+    "**/.gitignore": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "app/android": true,
+    "app/web": true,
+    "app/build": true,
+    "app/.metadata": true,
+    "app/.flutter-plugins-dependencies": true,
+    "app/analysis_options.yaml": true,
+    "app/pubspec.lock": true,
+    "server/.venv": true,
+    "server/uploads": true,
+    "server/*.db": true
+  }
+}

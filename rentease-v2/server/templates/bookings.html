@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bookings</h1>
+<table>
+  <tr><th>Item</th><th>Renter</th><th>Dates</th><th>Total</th><th>Status</th><th>Note</th></tr>
+  {% for b in bookings %}
+  <tr>
+    <td>{{ b.listing.title }}</td>
+    <td>{{ b.renter.full_name }}</td>
+    <td>{{ b.start_date }} to {{ b.end_date }} ({{ b.days }} days)</td>
+    <td>PKR {{ b.total_amount }}</td>
+    <td>{{ b.status }}{% if b.is_late %} (late){% endif %}</td>
+    <td>{{ b.note or "" }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No bookings yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

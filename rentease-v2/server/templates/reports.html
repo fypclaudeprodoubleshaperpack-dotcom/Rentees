@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<table>
+  <tr><th>Date</th><th>By</th><th>Reported</th><th>Reason</th><th>Status</th><th></th></tr>
+  {% for r in reports %}
+  <tr>
+    <td>{{ r.created_at.strftime("%d %b %Y") }}</td>
+    <td>{{ names[r.reporter_id] }}</td>
+    <td>{{ r.target_type }}:
+        {% if r.target_type == "listing" %}{{ titles.get(r.target_id, "?") }}{% else %}{{ names.get(r.target_id, "?") }}{% endif %}</td>
+    <td>{{ r.reason }}</td>
+    <td>{{ r.status.replace('_', ' ') }}</td>
+    <td>
+      {% if r.status == "open" %}
+      <form class="inline" method="post" action="/admin/reports/{{ r.report_id }}">
+        <input type="hidden" name="result" value="action_taken"><button>Action taken</button></form>
+      <form class="inline" method="post" action="/admin/reports/{{ r.report_id }}">
+        <input type="hidden" name="result" value="dismissed"><button class="grey">Dismiss</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No reports.</td></tr>
+  {% endfor %}
+</table>
+<p><small>To act on a report, suspend the user on the Users page or remove the listing on the Listings page.</small></p>
+{% endblock %}

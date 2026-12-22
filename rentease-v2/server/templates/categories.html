@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Categories</h1>
+<form class="box" method="post" action="/admin/categories">
+  <input name="name" placeholder="New category name" required> <button>Add category</button>
+</form>
+<table>
+  <tr><th>Name</th><th>Shown in app</th><th>Prohibited</th><th></th></tr>
+  {% for c in categories %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ "Yes" if c.is_active else "No" }}</td>
+    <td>{{ "Yes" if c.is_prohibited else "No" }}</td>
+    <td>
+      <form class="inline" method="post" action="/admin/categories/{{ c.category_id }}/is_active">
+        <button class="grey">{{ "Hide" if c.is_active else "Show" }}</button></form>
+      <form class="inline" method="post" action="/admin/categories/{{ c.category_id }}/is_prohibited">
+        <button class="red">{{ "Allow" if c.is_prohibited else "Prohibit" }}</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h1>Prohibited and restricted items</h1>
+<form class="box" method="post" action="/admin/prohibited">
+  <input name="keyword" placeholder="Word, e.g. pistol" required>
+  <select name="rule_type"><option>prohibited</option><option>restricted</option></select>
+  <input name="note" placeholder="Note for owners">
+  <button>Add rule</button>
+</form>
+<table>
+  <tr><th>Word</th><th>Type</th><th>Note</th><th></th></tr>
+  {% for r in rules %}
+  <tr>
+    <td>{{ r.keyword }}</td><td>{{ r.rule_type }}</td><td>{{ r.note or "" }}</td>
+    <td><form class="inline" method="post" action="/admin/prohibited/{{ r.rule_id }}/delete"><button class="red">Delete</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
